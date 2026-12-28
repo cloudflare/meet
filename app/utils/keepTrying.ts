@@ -2,7 +2,7 @@ export default function keepTrying<T>(fn: () => Promise<T>) {
 	let keepTrying = true
 
 	const execute = (retryTime = 1000) => {
-		fn().catch((error) => {
+		fn().catch((error: unknown) => {
 			console.debug(error)
 			setTimeout(() => {
 				if (keepTrying) {

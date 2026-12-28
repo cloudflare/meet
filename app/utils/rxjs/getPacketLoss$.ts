@@ -80,8 +80,8 @@ export function getPacketLoss$(
 				}
 			})
 
-			let packetsLost = inboundPacketsLost + outboundPacketsLost
-			let packetsSent =
+			const packetsLost = inboundPacketsLost + outboundPacketsLost
+			const packetsSent =
 				inboundPacketsReceived + outboundPacketsSent + packetsLost
 			let packetLossPercentage = 0
 

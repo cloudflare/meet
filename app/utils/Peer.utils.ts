@@ -43,12 +43,12 @@ export class BulkRequestDispatcher<RequestEntryParams, BulkResponse> {
 			this.#currentBulkResponse = null
 		}
 		this.#currentBatch.push(params)
-		if (this.#currentBulkResponse != null) {
+		if (this.#currentBulkResponse !== null) {
 			return this.#currentBulkResponse
 		}
 		// save the current batch list reference in the function scope because this.#currentBatch could be reset if
 		// the batch limit is reached
-		let batch = this.#currentBatch
+		const batch = this.#currentBatch
 		this.#currentBulkResponse = new Promise((resolve, reject) => {
 			//   script
 			//     |
@@ -66,11 +66,11 @@ export class BulkRequestDispatcher<RequestEntryParams, BulkResponse> {
 				// callers will wait for a new response promise
 				this.#currentBulkResponse = null
 				// we cut here to make the bulk request
-				let batchCopy = batch.splice(0, batch.length)
-				let p = bulkRequestFunc(batchCopy)
+				const batchCopy = batch.splice(0, batch.length)
+				const p = bulkRequestFunc(batchCopy)
 				p.then((r) => {
 					resolve(r)
-				}).catch((err) => {
+				}).catch((err: unknown) => {
 					reject(err)
 				})
 			}, 0)

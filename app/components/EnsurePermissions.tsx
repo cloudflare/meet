@@ -15,7 +15,7 @@ async function getExistingPermissionState(): Promise<PermissionState> {
 			name: 'microphone' as any,
 		})
 		return query.state
-	} catch (error) {
+	} catch {
 		return 'unable-to-determine'
 	}
 }

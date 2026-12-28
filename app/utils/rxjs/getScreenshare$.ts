@@ -3,10 +3,10 @@ import invariant from 'tiny-invariant'
 
 export function getScreenshare$({ contentHint }: { contentHint: string }) {
 	return new Observable<MediaStream | undefined>((subscribe) => {
-		let cleanup: Function = () => {}
+		let cleanup: (() => void) | undefined
 		// do this in a setTimeout that we can cancel
 		// so it will play nicely with React strict mode
-		let timeout = setTimeout(() => {
+		const timeout = setTimeout(() => {
 			navigator.mediaDevices
 				.getDisplayMedia()
 				.then((ms) => {
@@ -24,7 +24,7 @@ export function getScreenshare$({ contentHint }: { contentHint: string }) {
 						subscribe.complete()
 					})
 				})
-				.catch((err) => {
+				.catch((err: unknown) => {
 					invariant(err instanceof Error)
 					// user cancelled the screenshare request
 					if (err.name === 'NotAllowedError') {
@@ -37,7 +37,7 @@ export function getScreenshare$({ contentHint }: { contentHint: string }) {
 
 		return () => {
 			clearTimeout(timeout)
-			cleanup()
+			cleanup?.()
 		}
 	}).pipe(
 		shareReplay({

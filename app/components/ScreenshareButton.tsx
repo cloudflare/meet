@@ -5,9 +5,7 @@ import { useRoomContext } from '~/hooks/useRoomContext'
 import { Button } from './Button'
 import { Icon } from './Icon/Icon'
 
-interface ScreenshareButtonProps {}
-
-export const ScreenshareButton: FC<ScreenshareButtonProps> = () => {
+export const ScreenshareButton: FC = () => {
 	const {
 		userMedia: { startScreenShare, endScreenShare, screenShareEnabled },
 	} = useRoomContext()
@@ -20,7 +18,7 @@ export const ScreenshareButton: FC<ScreenshareButtonProps> = () => {
 	// the server/client that React doesn't like
 	useEffect(() => {
 		setCanShareScreen(
-			typeof navigator.mediaDevices !== 'undefined' &&
+			navigator.mediaDevices !== undefined &&
 				navigator.mediaDevices.getDisplayMedia !== undefined
 		)
 	}, [])

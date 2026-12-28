@@ -275,6 +275,10 @@ export class EncryptionWorker {
 				this.receiveMlsMessage(message.msg, message.senderId)
 				break
 			}
+			case 'newSafetyNumber': {
+				// only sent by the local worker, see onNewSafetyNumber
+				break
+			}
 		}
 	}
 

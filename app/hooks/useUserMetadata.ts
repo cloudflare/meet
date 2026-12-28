@@ -23,7 +23,7 @@ export function useUserMetadata(email: string) {
 		initialData,
 		queryKey: [key],
 		queryFn: async ({ queryKey: [key] }) => {
-			if (userDirectoryUrl === undefined) return Promise.resolve(initialData)
+			if (userDirectoryUrl === undefined) return initialData
 			const response = await fetch(key, { credentials: 'include' })
 
 			if (

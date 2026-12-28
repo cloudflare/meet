@@ -39,13 +39,13 @@ export type RenegotiateRequest = {
 	sessionDescription: SessionDescription
 }
 
-export interface RenegotiationResponse extends ErrorResponse {}
+export type RenegotiationResponse = ErrorResponse
 
 export type CloseTracksRequest = TracksRequest & {
 	force: boolean
 }
 
-export interface EmptyResponse extends ErrorResponse {}
+export type EmptyResponse = ErrorResponse
 
 export type CallsRequest =
 	| NewSessionRequest

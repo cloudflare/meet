@@ -96,7 +96,7 @@ export async function CallsNewSession(
 	console.log(`Request to: ${newSessionURL.href}`)
 	const sessionResponse = (await fetch(newSessionURL.href, {
 		method: 'POST',
-		headers: headers,
+		headers,
 	})
 		.then(async (res) => {
 			console.log(await res.clone().text())

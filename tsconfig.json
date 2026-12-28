@@ -14,10 +14,10 @@
 		"strict": true,
 		"allowJs": true,
 		"forceConsistentCasingInFileNames": true,
-		"baseUrl": ".",
 		"skipLibCheck": true,
 		"paths": {
-			"~/*": ["./app/*"]
+			"~/*": ["./app/*"],
+			"schema": ["./schema.ts"]
 		},
 
 		// Remix takes care of building everything in `remix build`.

@@ -1,0 +1,24 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"printWidth": 80,
+	"useTabs": true,
+	"semi": false,
+	"singleQuote": true,
+	"trailingComma": "es5",
+	"sortPackageJson": false,
+	"sortImports": {
+		"groups": [
+			["builtin", "external", "internal", "subpath"],
+			["parent", "sibling", "index"]
+		],
+		"newlinesBetween": false,
+		"partitionByNewline": true
+	},
+	"ignorePatterns": [
+		"**/*.toml",
+		"public/noise/noise-suppressor-worklet.min.js",
+		"public/mockServiceWorker.js",
+		"public/e2ee/wasm-pkg/",
+		"rust-mls-worker/target/"
+	]
+}

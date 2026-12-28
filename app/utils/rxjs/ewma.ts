@@ -6,11 +6,12 @@ export const ewma =
 	(observable: Observable<number>) =>
 		new Observable<number>((subscribe) => {
 			const ewma = new Ewma(halflifeTime, defaultValue)
-			observable.subscribe({
-				...subscribe,
+			return observable.subscribe({
 				next: (value) => {
 					ewma.insert(value)
 					subscribe.next(ewma.value())
 				},
+				error: (error) => subscribe.error(error),
+				complete: () => subscribe.complete(),
 			})
 		})

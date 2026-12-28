@@ -121,13 +121,15 @@ export function checkNewTracksResponse(
 	sessionDescription: SessionDescription
 } {
 	if (newTracksResponse.errorCode) {
-		throw newTracksResponse.errorDescription
+		throw new Error(
+			newTracksResponse.errorDescription ?? newTracksResponse.errorCode
+		)
 	}
 	if (newTracksResponse.tracks[0].errorDescription) {
-		throw newTracksResponse.tracks[0].errorDescription
+		throw new Error(newTracksResponse.tracks[0].errorDescription)
 	}
-	if (sdpExpected && newTracksResponse.sessionDescription == null) {
-		throw 'empty sdp from Calls for session A'
+	if (sdpExpected && !newTracksResponse.sessionDescription) {
+		throw new Error('empty sdp from Calls for session A')
 	}
 }
 

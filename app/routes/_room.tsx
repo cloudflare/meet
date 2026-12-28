@@ -68,8 +68,8 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
 		iceServers: await getIceServers(context.env),
 		feedbackEnabled: Boolean(
 			context.env.FEEDBACK_URL &&
-				context.env.FEEDBACK_QUEUE &&
-				context.env.FEEDBACK_STORAGE
+			context.env.FEEDBACK_QUEUE &&
+			context.env.FEEDBACK_STORAGE
 		),
 		maxWebcamFramerate: numberOrUndefined(MAX_WEBCAM_FRAMERATE),
 		maxWebcamBitrate: numberOrUndefined(MAX_WEBCAM_BITRATE),

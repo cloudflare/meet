@@ -1,9 +1,18 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus'
+import path from 'node:path'
 import { defineConfig } from 'vite-plus'
 
-// Settings for `vp check`, `vp lint` and `vp fmt`. The app is built by Remix (`remix.config.js`),
-// and tests use `vitest.config.mts`.
+// Settings for `vp check`, `vp lint`, `vp fmt` and `vp test`. The app is built by Remix
+// (`remix.config.js`), which does not read this file.
 export default defineConfig({
+	resolve: {
+		alias: { '~': path.resolve(__dirname, './app') },
+	},
+
+	test: {
+		exclude: ['**/e2e-tests/**', '**/node_modules/**'],
+	},
+
 	fmt: {
 		printWidth: 80,
 		useTabs: true,

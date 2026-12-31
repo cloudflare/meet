@@ -1,5 +1,5 @@
 import { Subject } from 'rxjs'
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { ewma } from './ewma'
 
 test('unsubscribes from the source', () => {

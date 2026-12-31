@@ -15,8 +15,9 @@
 		"deploy": "npm run ci-test && npm run build -- --sourcemap && npm run remove-sourcemaps && wrangler publish --define __RELEASE__:\\\"$(git rev-parse --short HEAD)\\\" --define __SENTRY_DSN__:\\\"$SENTRY_DSN\\\" ${WRANGLER_ARGS:-}",
 		"typecheck": "vp check --no-fmt --no-lint",
 		"typecheck:watch": "tsc --noEmit --skipLibCheck --watch",
-		"test": "vitest",
-		"test:ci": "vitest --watch false",
+		"test": "vp test",
+		"test:watch": "vp test watch",
+		"test:ci": "vp test run",
 		"test:e2e": "playwright test --headed",
 		"check": "vp check && npm run test:ci",
 		"check:fix": "vp check --fix",
@@ -71,7 +72,6 @@
 	},
 	"devDependencies": {
 		"@cloudflare/oxlint-config": "0.4.0",
-		"@cloudflare/vitest-pool-workers": "^0.4.19",
 		"@cloudflare/workers-types": "^4.20240806.0",
 		"@peculiar/webcrypto": "^1.5.0",
 		"@playwright/test": "^1.46.1",
@@ -83,12 +83,10 @@
 		"drizzle-kit": "^0.24.2",
 		"eslint": "^9.39.5",
 		"eslint-plugin-react": "^7.37.5",
-		"git-format-staged": "^3.1.1",
 		"msw": "^2.3.5",
 		"tailwindcss": "^3.4.9",
 		"typescript": "^5.5.4",
 		"vite-plus": "1.12.0",
-		"vitest": "1.5.0",
 		"wrangler": "^3.78.12"
 	},
 	"overrides": {

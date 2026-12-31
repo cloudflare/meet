@@ -1,5 +1,5 @@
 /* eslint-disable no-loop-func */
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { BulkRequestDispatcher, FIFOScheduler } from './Peer.utils'
 
 test('schedule', async () => {

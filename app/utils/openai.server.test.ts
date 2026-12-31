@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test } from 'vite-plus/test'
 import { checkNewTracksResponse } from './openai.server'
 
 const track = { trackName: 'track', mid: '0' }

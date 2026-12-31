@@ -2,7 +2,7 @@ import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import { useObservableAsValue } from 'partytracks/react'
 import { forwardRef, useMemo, useRef } from 'react'
 import { Flipped } from 'react-flip-toolkit'
-import { combineLatest, fromEvent, map, of, switchMap } from 'rxjs'
+import { combineLatest, fromEvent, map, of, switchMap, tap } from 'rxjs'
 import { useDeadPulledTrackMonitor } from '~/hooks/useDeadPulledTrackMonitor'
 import useIsSpeaking from '~/hooks/useIsSpeaking'
 import { useRoomContext } from '~/hooks/useRoomContext'
@@ -121,7 +121,14 @@ export const Participant = forwardRef<
 			getPacketLoss$(
 				partyTracks.peerConnection$,
 				of([audioTrack, videoTrack].filter(isNonNullable))
-			).pipe(ewma(5000)),
+			).pipe(
+				ewma(5000),
+				// useObservableAsValue ignores errors.
+				tap({
+					error: (error) =>
+						console.error('Error measuring packet loss: ', error),
+				})
+			),
 		[audioTrack, partyTracks.peerConnection$, videoTrack]
 	)
 

@@ -5,6 +5,25 @@ import { defineConfig } from 'vite-plus'
 // Settings for `vp check`, `vp lint`, `vp fmt` and `vp test`. The app is built by Remix
 // (`remix.config.js`), which does not read this file.
 export default defineConfig({
+	run: {
+		tasks: {
+			// `npm run build` runs this after `npm run clean`.
+			'build:app': {
+				command: 'remix build',
+				cache: {
+					env: ['NODE_ENV'],
+					input: [
+						{ auto: true },
+						'!.cache/**',
+						'!build/**',
+						'!public/build/**',
+					],
+					output: ['build/**', 'public/build/**'],
+				},
+			},
+		},
+	},
+
 	resolve: {
 		alias: { '~': path.resolve(__dirname, './app') },
 	},

@@ -1,7 +1,7 @@
 {
 	"name": "@cloudflare/orange-meets",
 	"scripts": {
-		"build": "remix build",
+		"build": "vp run build:app",
 		"build:e2ee-worker": "./rust-mls-worker/build.sh",
 		"lint": "vp lint",
 		"format": "vp fmt",

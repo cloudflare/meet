@@ -41,23 +41,6 @@ export const action = async ({ request, context }: ActionFunctionArgs) => {
 				operation: 'eq',
 			},
 		])
-		const dashboardLogsParams = new URLSearchParams({
-			view: 'events',
-			needle: JSON.stringify({ value: '', matchCase: false, isRegex: false }),
-			filters: JSON.stringify([
-				{
-					id: '2',
-					key: 'meetingId',
-					type: 'string',
-					value: meetingId,
-					operation: 'eq',
-				},
-			]),
-		})
-
-		dashboardLink =
-			context.env.DASHBOARD_WORKER_URL +
-			`/observability/logs?${dashboardLogsParams}`
 	}
 
 	const chatCard: ChatCard = {

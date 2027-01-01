@@ -1,4 +1,3 @@
-// @ts-ignore
 import {
 	getAssetFromKV,
 	MethodNotAllowedError,
@@ -7,7 +6,7 @@ import {
 import type { AppLoadContext, ServerBuild } from '@remix-run/cloudflare'
 import { createRequestHandler } from '@remix-run/cloudflare'
 import * as build from '@remix-run/dev/server-build'
-// @ts-expect-error
+// @ts-expect-error -- provided by Workers Sites at runtime
 import manifestJSON from '__STATIC_CONTENT_MANIFEST'
 import { mode } from '~/utils/mode'
 import { queue } from './app/queue'
@@ -57,9 +56,9 @@ export const createKvAssetHandler = (ASSET_MANIFEST: Record<string, string>) =>
 			}
 
 			let cacheControl = {}
-			let url = new URL(event.request.url)
-			let assetpath = build.assets.url.split('/').slice(0, -1).join('/')
-			let requestpath = url.pathname.split('/').slice(0, -1).join('/')
+			const url = new URL(event.request.url)
+			const assetpath = build.assets.url.split('/').slice(0, -1).join('/')
+			const requestpath = url.pathname.split('/').slice(0, -1).join('/')
 
 			if (requestpath.startsWith(assetpath)) {
 				// Assets are hashed by Remix so are safe to cache in the browser

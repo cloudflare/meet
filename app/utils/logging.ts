@@ -1,4 +1,4 @@
-import { type ApiHistoryEntry } from 'partytracks/client'
+import type { ApiHistoryEntry } from 'partytracks/client'
 
 export type LogEvent =
 	| {

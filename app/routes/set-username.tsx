@@ -1,4 +1,4 @@
-import { type ActionFunctionArgs } from '@remix-run/cloudflare'
+import type { ActionFunctionArgs } from '@remix-run/cloudflare'
 import { Form } from '@remix-run/react'
 import invariant from 'tiny-invariant'
 import { Button } from '~/components/Button'

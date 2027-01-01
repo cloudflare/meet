@@ -111,7 +111,7 @@ export class ChatRoom extends Server<Env> {
 	}
 
 	async trackPeakUserCount() {
-		let meetingId = await this.getMeetingId()
+		const meetingId = await this.getMeetingId()
 		const meeting = meetingId
 			? await this.getMeeting(meetingId)
 			: await this.createMeeting()
@@ -181,7 +181,7 @@ export class ChatRoom extends Server<Env> {
 			try {
 				if (excludedConnection && connection === excludedConnection) continue
 				connection.send(messageAsString)
-			} catch (err) {
+			} catch {
 				connection.close(1011, 'Failed to broadcast state')
 				log({
 					eventName: 'errorBroadcastingToUser',
@@ -275,7 +275,7 @@ export class ChatRoom extends Server<Env> {
 				return
 			}
 
-			let data: ClientMessage = JSON.parse(message)
+			const data: ClientMessage = JSON.parse(message)
 
 			switch (data.type) {
 				case 'userLeft': {

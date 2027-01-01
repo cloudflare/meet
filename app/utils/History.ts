@@ -13,7 +13,7 @@ export class History<T> extends EventTarget {
 			| { handleEvent: (event: Event & { entry: T }) => void }
 			| ((event: Event & { entry: T }) => void)
 			| null,
-		options?: boolean | AddEventListenerOptions | undefined
+		options?: boolean | AddEventListenerOptions
 	): void {
 		return super.addEventListener(type, callback as any, options)
 	}
@@ -24,7 +24,7 @@ export class History<T> extends EventTarget {
 			| { handleEvent: (event: Event & { entry: T }) => void }
 			| ((event: Event & { entry: T }) => void)
 			| null,
-		options?: boolean | AddEventListenerOptions | undefined
+		options?: boolean | AddEventListenerOptions
 	): void {
 		return super.removeEventListener(type, callback as any, options)
 	}

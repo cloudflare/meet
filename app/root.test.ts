@@ -1,5 +1,5 @@
 import { Crypto } from '@peculiar/webcrypto'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { loader } from './root'
 import { commitSession, getSession } from './session'
 import { ACCESS_AUTHENTICATED_USER_EMAIL_HEADER } from './utils/constants'
@@ -54,7 +54,7 @@ describe('root loader', () => {
 			await loader({ request, context: { env: {} } as any, params: {} })
 		} catch (e) {
 			if (!(e instanceof Response)) throw e
-			var response = e
+			const response = e
 			expect(response.status).toBe(302)
 			expect(response.headers.get('Location')).toBe(url.toString())
 			expect(response.headers.get('Set-Cookie')).toBe(
@@ -150,7 +150,7 @@ describe('root loader', () => {
 		const [Cookie] = await commitSession(session).then((c) => c.split(';'))
 
 		const request = new Request('https://orange.cloudflare.dev', {
-			headers: { Cookie: Cookie },
+			headers: { Cookie },
 		})
 		let redirect = null
 		try {

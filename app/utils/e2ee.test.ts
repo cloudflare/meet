@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import {
 	DEFAULT_SAFETY_NUMBER_LENGTH,
 	MAX_SAFETY_NUMBER_LENGTH,

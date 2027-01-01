@@ -13,7 +13,7 @@ import { Spinner } from '~/components/Spinner'
 import { useE2eeStatus } from '~/hooks/useE2eeStatus'
 import { usePeerConnection } from '~/hooks/usePeerConnection'
 import useRoom from '~/hooks/useRoom'
-import { type RoomContextType } from '~/hooks/useRoomContext'
+import type { RoomContextType } from '~/hooks/useRoomContext'
 import { useRoomHistory } from '~/hooks/useRoomHistory'
 import { useStablePojo } from '~/hooks/useStablePojo'
 import useUserMedia from '~/hooks/useUserMedia'
@@ -68,8 +68,8 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
 		iceServers: await getIceServers(context.env),
 		feedbackEnabled: Boolean(
 			context.env.FEEDBACK_URL &&
-				context.env.FEEDBACK_QUEUE &&
-				context.env.FEEDBACK_STORAGE
+			context.env.FEEDBACK_QUEUE &&
+			context.env.FEEDBACK_STORAGE
 		),
 		maxWebcamFramerate: numberOrUndefined(MAX_WEBCAM_FRAMERATE),
 		maxWebcamBitrate: numberOrUndefined(MAX_WEBCAM_BITRATE),

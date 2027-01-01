@@ -17,10 +17,9 @@ export const HoverFade: FC<HoverFadeProps> = ({
 	const [visible, setVisible] = useState(false)
 
 	useEffect(() => {
-		let mounted = true
 		if (visible) {
 			const t = setTimeout(() => {
-				if (mounted) setVisible(false)
+				setVisible(false)
 			}, timeout)
 
 			return () => {

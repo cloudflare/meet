@@ -1,23 +1,26 @@
 {
 	"name": "@cloudflare/orange-meets",
 	"scripts": {
-		"build": "remix build",
+		"build": "vp run build:app",
 		"build:e2ee-worker": "./rust-mls-worker/build.sh",
-		"lint": "prettier --check . && eslint --cache --cache-location ./node_modules/.cache/eslint --max-warnings=0 .",
+		"lint": "vp lint",
+		"format": "vp fmt",
+		"format:check": "vp fmt --check",
 		"dev": "remix dev --manual -c \"npm start\"",
 		"start": "wrangler dev ./build/index.js ${WRANGLER_ARGS:-}",
 		"prebuild": "npm run clean",
 		"clean": "del public/build && del build",
-		"ci-test": "CI=true run-p typecheck test",
+		"ci-test": "npm run typecheck && CI=true npm run test:ci",
 		"remove-sourcemaps": "del public/build/**/*.map",
 		"deploy": "npm run ci-test && npm run build -- --sourcemap && npm run remove-sourcemaps && wrangler publish --define __RELEASE__:\\\"$(git rev-parse --short HEAD)\\\" --define __SENTRY_DSN__:\\\"$SENTRY_DSN\\\" ${WRANGLER_ARGS:-}",
-		"prettier": "prettier -w .",
-		"typecheck": "tsc --noEmit --skipLibCheck",
-		"typecheck:watch": "npm run typecheck -- --watch",
-		"test": "vitest",
-		"test:ci": "vitest --watch false",
+		"typecheck": "vp check --no-fmt --no-lint",
+		"typecheck:watch": "tsc --noEmit --skipLibCheck --watch",
+		"test": "vp test",
+		"test:watch": "vp test watch",
+		"test:ci": "vp test run",
 		"test:e2e": "playwright test --headed",
-		"check": "npm run lint && npm run typecheck && npm run test:ci",
+		"check": "vp check && npm run test:ci",
+		"check:fix": "vp check --fix",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate:local": "wrangler d1 migrations apply orange-meets-db-development -c wrangler.development.toml --local",
 		"db:migrate:development": "wrangler d1 migrations apply orange-meets-db-development -c wrangler.development.toml --remote",
@@ -68,34 +71,42 @@
 		"zod": "^3.23.8"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.4.19",
+		"@cloudflare/oxlint-config": "0.4.0",
 		"@cloudflare/workers-types": "^4.20240806.0",
 		"@peculiar/webcrypto": "^1.5.0",
 		"@playwright/test": "^1.46.1",
 		"@remix-run/dev": "2.11.1",
-		"@remix-run/eslint-config": "2.11.1",
 		"@types/react": "^18.3.3",
 		"@types/react-dom": "^18.3.0",
 		"better-sqlite3": "^11.3.0",
 		"del-cli": "^5.1.0",
 		"drizzle-kit": "^0.24.2",
-		"eslint": "^8.56.0",
-		"git-format-staged": "^3.1.1",
+		"eslint": "^9.39.5",
+		"eslint-plugin-react": "^7.37.5",
 		"msw": "^2.3.5",
-		"npm-run-all": "^4.1.5",
-		"prettier": "^3.3.3",
-		"prettier-plugin-organize-imports": "^4.0.0",
 		"tailwindcss": "^3.4.9",
 		"typescript": "^5.5.4",
-		"vitest": "1.5.0",
+		"vite-plus": "1.12.0",
 		"wrangler": "^3.78.12"
 	},
 	"overrides": {
 		"msw": {
-			"typescript": "$typescript"
+			"typescript": "^5.5.4"
 		},
 		"pretty-format": "29.7.0",
-		"esbuild": "^0.23.0"
+		"esbuild": "^0.23.0",
+		"eslint-plugin-react": {
+			"array-includes": "3.1.7",
+			"array.prototype.findlast": "1.2.3",
+			"array.prototype.flatmap": "1.3.2",
+			"array.prototype.tosorted": "1.1.2",
+			"es-iterator-helpers": "1.0.15",
+			"object.entries": "1.1.7",
+			"object.fromentries": "2.0.7",
+			"object.values": "1.1.7",
+			"string.prototype.matchall": "4.0.10",
+			"string.prototype.repeat": "1.0.0"
+		}
 	},
 	"engines": {
 		"node": ">=16.13"

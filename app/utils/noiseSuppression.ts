@@ -86,7 +86,7 @@ class NoiseSuppressionEffect {
 					.connect(this._noiseSuppressorNode)
 					.connect(this._audioDestination)
 			})
-			.catch((error) => {
+			.catch((error: unknown) => {
 				console.error(error)
 			})
 

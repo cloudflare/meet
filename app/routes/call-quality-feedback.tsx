@@ -1,4 +1,4 @@
-import { type ActionFunctionArgs } from '@remix-run/cloudflare'
+import type { ActionFunctionArgs } from '@remix-run/cloudflare'
 import { Form, useSearchParams } from '@remix-run/react'
 import { AnalyticsSimpleCallFeedback, getDb } from 'schema'
 import invariant from 'tiny-invariant'

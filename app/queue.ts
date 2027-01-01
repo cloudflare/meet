@@ -9,7 +9,7 @@ export const queue = async (batch: MessageBatch<ChatCard>, env: Env) => {
 					method: 'post',
 					body: JSON.stringify(message.body),
 				})
-			} catch (error) {
+			} catch {
 				message.retry()
 			}
 		} else {

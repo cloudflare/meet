@@ -42,8 +42,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 		username,
 		bugReportsEnabled: Boolean(
 			context.env.FEEDBACK_URL &&
-				context.env.FEEDBACK_QUEUE &&
-				context.env.FEEDBACK_STORAGE
+			context.env.FEEDBACK_QUEUE &&
+			context.env.FEEDBACK_STORAGE
 		),
 		disableLobbyEnforcement: context.env.DISABLE_LOBBY_ENFORCEMENT === 'true',
 		mode: context.mode,
